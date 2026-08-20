@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevOps Server</title>
+</head>
+
+<body>
+
+<h1>DevOps Server</h1>
+
+<p><strong>Name:</strong> <span id="name"></span></p>
+<p><strong>Current Date & Time:</strong> <span id="datetime"></span></p>
+<p><strong>Hostname:</strong> <span id="hostname"></span></p>
+<p><strong>Server IP:</strong> <span id="server-ip"></span></p>
+
+<script>
+fetch("/server-info")
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("name").innerText = data.name;
+        document.getElementById("datetime").innerText = data.dateTime;
+        document.getElementById("hostname").innerText = data.hostname;
+        document.getElementById("server-ip").innerText = data.serverIP;
+    })
+    .catch(error => {
+        console.error("Error:", error);
+    });
+</script>
+
+</body>
+</html>
